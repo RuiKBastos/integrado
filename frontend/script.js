@@ -320,3 +320,5 @@
   setTimeout(end, 5000);
   $("#skip").onclick = end;
 })();
+
+window.history.pushState({}, "", "/poke-bag");
