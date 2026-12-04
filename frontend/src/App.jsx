@@ -59,6 +59,7 @@ export default function App() {
           <Pokedex
             list={list}
             query={query}
+            onQueryChange={setQuery}
             favorites={favorites}
             onToggleFavorite={toggleFavorite}
           />

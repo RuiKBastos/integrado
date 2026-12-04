@@ -130,7 +130,7 @@ button {
 .tab {
   font-size: 13px;
   font-weight: 700;
-  color: #FF0000;
+  color: #ff0000;
   text-decoration: none;
   display: grid;
   place-items: center;
@@ -293,6 +293,20 @@ p {
   scrollbar-color: var(--black) var(--box);
   scrollbar-width: thin;
 }
+
+.dex-search {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  font:
+    500 15px "Chakra Petch",
+    sans-serif;
+  border: 2px solid var(--black);
+  background: #fff;
+  color: #050505;
+}
+
 .row {
   display: grid;
   grid-template-columns: 64px 1fr auto;
@@ -412,7 +426,6 @@ p {
   align-items: flex-end;
 }
 
-
 /* ---- Simulador: fundo animado (silhuetas andando para a esquerda) ---- */
 .simbg {
   position: fixed;
@@ -435,7 +448,7 @@ p {
   left: 100%; /* começa fora da tela, à direita */
   width: var(--tam, 100px);
   height: auto;
-  opacity: 0.1;
+  opacity: 0.25;
   filter: var(--sil);
   animation: andaEsq linear infinite;
 }
@@ -586,9 +599,24 @@ p {
 }
 
 /* Paginação da Pokédex integrada ao backend */
-.load-more{display:block;margin:16px auto 0;border:2px solid var(--black);background:var(--red);color:var(--black);font-size:12px;font-weight:900;padding:10px 20px;cursor:pointer}
-.load-more:hover:not(:disabled){background:var(--pink)}
-.load-more:disabled{cursor:default;opacity:.75}
+.load-more {
+  display: block;
+  margin: 16px auto 0;
+  border: 2px solid var(--black);
+  background: var(--red);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 900;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+.load-more:hover:not(:disabled) {
+  background: var(--pink);
+}
+.load-more:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
 
 /* ---- Ajustes da versão React ---- */
 .mini.link {
@@ -676,7 +704,9 @@ p {
   margin-bottom: 6px;
 }
 .field input {
-  font: 500 14px "Chakra Petch", sans-serif;
+  font:
+    500 14px "Chakra Petch",
+    sans-serif;
   padding: 8px 10px;
   border: 2px solid var(--black);
   background: var(--page);
