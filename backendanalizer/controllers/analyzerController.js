@@ -1,5 +1,6 @@
 
 const analyzerService = require('../services/analyzerService');
+const { calcularEfetividade } = require('../services/typeEffectiveness');
 
 function testarAnalyzer(req, res) {
     res.json({
@@ -26,15 +27,38 @@ async function analisarEquipe(req, res) {
         const naoEncontrados = equipe.filter(
             (nome, index) => resultadosPokemon[index] === null
         );
-        const pokemonAnalisados = encontrados.map(pokemon => ({
-            nome: pokemon.name,
-            tipos: pokemon.types
-        }));
+        const pokemonAnalisados = encontrados.map(pokemon => {
+            const efetividade = calcularEfetividade(pokemon.types);
+
+            const fraquezas = {};
+            const resistencias = {};
+
+            for (const tipo in efetividade) {
+                if (efetividade[tipo] > 1) {
+                    fraquezas[tipo] = efetividade[tipo];
+                }
+
+                if (efetividade[tipo] < 1) {
+                    resistencias[tipo] = efetividade[tipo];
+                }
+            }
+
+            return {
+                nome: pokemon.name,
+                tipos: pokemon.types,
+                fraquezas,
+                resistencias
+            };
+        });
+
+        const fraquezasColetivas =
+            analyzerService.analisarFraquezasColetivas(pokemonAnalisados);
 
         res.json({
             valido: naoEncontrados.length === 0,
             encontrados: pokemonAnalisados,
-            naoEncontrados
+            naoEncontrados,
+            fraquezasColetivas
         });
 
     } catch (erro) {
