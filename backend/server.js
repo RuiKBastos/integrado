@@ -41,6 +41,7 @@ function formatPokemon(dados) {
         name: dados.name,
         displayName: dados.name.charAt(0).toUpperCase() + dados.name.slice(1),
         types,
+        total: dados.stats.reduce((soma, item) => soma + item.base_stat, 0),
         image: dados.sprites.other['official-artwork'].front_default
             || dados.sprites.front_default
             || null
