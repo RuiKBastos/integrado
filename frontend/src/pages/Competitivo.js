@@ -1,5 +1,4 @@
-import StrategyCard from "../components/StrategyCard.jsx";
-import { strategies } from "../data/strategies.js";
+import { strategies } from "../data.js";
 
 export default function Competitivo() {
   return (
@@ -7,7 +6,10 @@ export default function Competitivo() {
       <h1>Competitivo</h1>
       <div className="strat">
         {strategies.map((s) => (
-          <StrategyCard key={s.id} title={s.title} text={s.text} />
+          <article className="card" key={s.id}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
         ))}
       </div>
     </section>

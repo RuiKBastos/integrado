@@ -1,4 +1,4 @@
-import { leafPaths } from "./LogoPaths.jsx";
+import { leafPaths } from "./LogoPaths.js";
 
 export default function Header() {
   return (

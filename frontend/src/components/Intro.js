@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { leafPaths } from "./LogoPaths.jsx";
+import { leafPaths } from "./LogoPaths.js";
 
 // Abertura de 5 s: contorno, cor, logo voa até o cabeçalho. Botão "Pular" encerra.
 // Props: onEnd() avisa o App que a abertura terminou.

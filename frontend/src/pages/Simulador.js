@@ -1,7 +1,7 @@
 import { useState } from "react";
-import TeamForm from "../components/TeamForm.jsx";
-import { presetTeams } from "../data/fallback.js";
-import { teamScore } from "../services/team.js";
+import TeamForm from "../components/TeamForm.js";
+import { presetTeams } from "../data.js";
+import { teamScore } from "../api.js";
 
 // Props: mons (Pokédex carregada), teams (equipes salvas), setTeams (atualiza equipes salvas)
 export default function Simulador({ mons, teams, setTeams }) {

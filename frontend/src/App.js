@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import Header from "./components/Header.jsx";
-import NavBar from "./components/NavBar.jsx";
-import Intro from "./components/Intro.jsx";
-import SpriteBackground from "./components/SpriteBackground.jsx";
-import { GradientDefs } from "./components/LogoPaths.jsx";
-import Home from "./pages/Home.jsx";
-import Pokedex from "./pages/Pokedex.jsx";
-import Competitivo from "./pages/Competitivo.jsx";
-import Simulador from "./pages/Simulador.jsx";
-import { useHashRoute } from "./hooks/useHashRoute.js";
-import { useTheme } from "./hooks/useTheme.js";
-import { useLocalStorage } from "./hooks/useLocalStorage.js";
-import { usePokemonList } from "./hooks/usePokemonList.js";
+import Header from "./components/Header.js";
+import NavBar from "./components/NavBar.js";
+import Intro from "./components/Intro.js";
+import SpriteBackground from "./components/SpriteBackground.js";
+import { GradientDefs } from "./components/LogoPaths.js";
+import Home from "./pages/Home.js";
+import Pokedex from "./pages/Pokedex.js";
+import Competitivo from "./pages/Competitivo.js";
+import Simulador from "./pages/Simulador.js";
+import { useHashRoute, useTheme, useLocalStorage, usePokemonList } from "./hooks.js";
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);

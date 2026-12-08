@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import PokemonCard from "../components/PokemonCard.jsx";
-import { fetchPokemonByName } from "../services/api.js";
+import PokemonCard from "../components/PokemonCard.js";
+import { fetchPokemonByName } from "../api.js";
 
 // Props: list (retorno de usePokemonList), query, onQueryChange, favorites (nomes), onToggleFavorite(pokemon)
 export default function Pokedex({ list, query, onQueryChange, favorites, onToggleFavorite }) {

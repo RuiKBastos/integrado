@@ -1,6 +1,6 @@
-import NewsCarousel from "../components/NewsCarousel.jsx";
-import { news } from "../data/news.js";
-import { titleCase } from "../services/api.js";
+import NewsCarousel from "../components/NewsCarousel.js";
+import { news } from "../data.js";
+import { titleCase } from "../api.js";
 
 // Props: favorites (nomes), mons (Pokédex carregada)
 export default function Home({ favorites, mons }) {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toMember } from "../services/team.js";
+import { toMember } from "../api.js";
 
 const TEAM_SIZE = 3;
 
