@@ -65,18 +65,107 @@
 
   <section class="view" id="v-competitivo">
     <h1>Competitivo</h1>
-    <div class="strat">
-      <article class="card"><h3>Estratégia X</h3><p>Equipe ofensiva focada em velocidade. Abre o jogo com pressão e termina antes de o rival reagir.</p></article>
-      <article class="card"><h3>Estratégia Y</h3><p>Equilíbrio entre defesa e ataque, com troca constante de Pokémon para manter vantagem de tipos.</p></article>
-      <article class="card"><h3>Estratégia Z</h3><p>Clima e terreno como base da equipe: um Pokémon prepara o campo e os demais aproveitam.</p></article>
-      <article class="card"><h3>Estratégia A</h3><p>Equipe de resistência, que desgasta o adversário aos poucos com status e recuperação.</p></article>
-      <article class="card"><h3>Estratégia B</h3><p>Ataques em dupla: dois Pokémon combinam golpes para eliminar ameaças logo no começo.</p></article>
-      <article class="card"><h3>Estratégia C</h3><p>Surpresa e mudança de ritmo, com itens e golpes pouco comuns para quebrar o que o rival espera.</p></article>
-    </div>
+    <p id="competitive-status" role="status" aria-live="polite"></p>
+    <nav class="competitive-tabs" aria-label="Ferramentas competitivas">
+      <button class="mini on" type="button" data-competitive-tab="teams">Equipes Competitivas</button>
+      <button class="mini" type="button" data-competitive-tab="items">Itens Competitivos</button>
+      <button class="mini" type="button" data-competitive-tab="analyzer">Team Analyzer</button>
+    </nav>
+
+    <section class="competitive-panel on" id="competitive-teams">
+      <h2>Biblioteca de equipes</h2>
+      <p>As equipes demonstrativas sao exemplos de estudo, nao registros de torneios.</p>
+      <div class="competitive-filters">
+        <label>Formato
+          <select id="team-format">
+            <option value="">Todos</option><option>Singles</option><option>Doubles</option><option>VGC</option>
+          </select>
+        </label>
+        <label>Arquétipo
+          <input id="team-archetype" type="search" placeholder="Ex.: Balance, Weather">
+        </label>
+      </div>
+      <div class="competitive-grid" id="team-catalog" aria-live="polite"></div>
+      <div class="competitive-detail card" id="team-detail" aria-live="polite">Selecione uma equipe para ver sua composicao.</div>
+
+      <h2>Montador de equipes</h2>
+      <form class="team-builder card" id="team-add-form">
+        <label>Nome do Pokemon
+          <input id="builder-pokemon" required placeholder="Ex.: Pikachu">
+        </label>
+        <button class="pill" type="submit">Adicionar Pokemon</button>
+      </form>
+      <div class="builder-members" id="builder-members"></div>
+      <div class="builder-actions">
+        <label>Nome da equipe <input id="builder-name" value="Minha equipe"></label>
+        <label>Formato
+          <select id="builder-format"><option>Singles</option><option>Doubles</option><option>VGC</option></select>
+        </label>
+        <label>Arquétipo
+          <input id="builder-archetype" list="archetype-options" value="Balance">
+          <datalist id="archetype-options">
+            <option value="Balance"></option><option value="Hyper Offense"></option><option value="Bulky Offense"></option>
+            <option value="Stall"></option><option value="Rain"></option><option value="Sun"></option>
+            <option value="Sand"></option><option value="Snow"></option><option value="Trick Room"></option>
+          </datalist>
+        </label>
+        <button class="pill" type="button" id="save-team">Salvar equipe</button>
+        <button class="pill" type="button" id="analyze-builder-team">Analisar equipe</button>
+      </div>
+      <div class="saved-teams" id="saved-teams"></div>
+    </section>
+
+    <section class="competitive-panel" id="competitive-items">
+      <h2>Catalogo de itens</h2>
+      <div class="competitive-filters">
+        <label>Pesquisar <input id="item-search" type="search" placeholder="Nome, efeito ou funcao"></label>
+        <label>Categoria <select id="item-category"><option value="">Todas</option></select></label>
+      </div>
+      <div class="competitive-grid" id="item-catalog" aria-live="polite"></div>
+      <h2>Comparar itens</h2>
+      <div class="competitive-filters">
+        <label>Item 1 <select id="compare-item-a"></select></label>
+        <label>Item 2 <select id="compare-item-b"></select></label>
+        <button class="pill" type="button" id="compare-items">Comparar</button>
+      </div>
+      <div class="competitive-detail card" id="item-comparison" aria-live="polite"></div>
+      <h2>Recomendacoes por funcao</h2>
+      <form class="competitive-filters" id="recommend-form">
+        <label>Pokemon (opcional) <input id="recommend-pokemon" placeholder="Nome do Pokemon"></label>
+        <label>Funcao
+          <select id="recommend-role">
+            <option>Physical Sweeper</option><option>Special Sweeper</option><option>Wall</option>
+            <option>Support</option><option>Pivot</option><option>Revenge Killer</option><option>Lead</option>
+          </select>
+        </label>
+        <button class="pill" type="submit">Recomendar</button>
+      </form>
+      <div class="competitive-grid" id="item-recommendations" aria-live="polite"></div>
+    </section>
+
+    <section class="competitive-panel" id="competitive-analyzer">
+      <h2>Team Analyzer</h2>
+      <p>Escolha uma equipe propria e um adversario para ranquear o MVP por confronto de tipos, papel no arquetipo, atributos, item e necessidade da equipe.</p>
+      <label>Sua equipe <select id="analyzer-team"></select></label>
+      <label>Equipe adversaria <select id="analyzer-opponent"></select></label>
+      <button class="pill" type="button" id="analyze-selected-team">Analisar confronto e MVP</button>
+      <div class="competitive-detail card" id="analysis-result" aria-live="polite"></div>
+    </section>
+
   </section>
 
   <section class="view" id="v-simulador">
     <h1>Simulador</h1>
+    <section class="prebattle card">
+      <h2>Preparacao de confronto — MVP da equipe</h2>
+      <p>Selecione os dois times para avaliar quem tem melhor encaixe nesta partida. Este painel e uma analise heuristica, nao uma batalha executada.</p>
+      <div class="competitive-filters">
+        <label>Sua equipe <select id="simulator-team"></select></label>
+        <label>Equipe adversaria <select id="simulator-opponent"></select></label>
+        <button class="pill" type="button" id="analyze-simulator-match">Analisar confronto</button>
+      </div>
+      <div class="competitive-detail" id="simulator-analysis-result" aria-live="polite"></div>
+    </section>
     <div class="sim">
       <div class="pills">
         <button class="pill" type="button">Suas equipes</button>
@@ -90,6 +179,12 @@
   </section>
 </main>
 
+<dialog class="competitive-dialog" id="pokemon-profile-dialog" aria-labelledby="profile-title">
+  <button class="mini dialog-close" type="button" id="close-profile">Fechar</button>
+  <div id="pokemon-profile-content" aria-live="polite"></div>
+</dialog>
+
 <script src="script.js"></script>
+<script src="competitive.js"></script>
 </body>
 </html>

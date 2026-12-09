@@ -70,6 +70,57 @@ p{margin:0 0 10px}
 .card h3{margin:0 0 10px;font-size:16px;font-weight:900}
 .card p{font-size:13px}
 
+.competitive-tabs,.competitive-filters,.builder-actions,.member-heading{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.competitive-tabs{margin:16px 0 22px}
+.competitive-tabs .mini.on{background:var(--red);color:var(--black)}
+.competitive-panel{display:none}
+.competitive-panel.on{display:block}
+.competitive-panel>h2{margin-top:28px}
+.competitive-filters{margin:14px 0}
+.competitive-filters label,.builder-actions label,.team-builder label,.builder-member label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.competitive-filters input,.competitive-filters select,.builder-actions input,.builder-actions select,
+.team-builder input,.builder-member input,.builder-member select,.competitive-panel>label select{
+  min-height:36px;padding:6px 9px;border:1px solid var(--line);background:var(--page);color:var(--text);font:500 14px 'Chakra Petch',sans-serif
+}
+.competitive-grid,.member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.competitive-card{padding:16px}
+.competitive-card h3{margin:0 0 8px}
+.source-label{font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.competitive-detail{margin:14px 0;padding:18px}
+.competitive-detail h3{margin-top:0}
+.competitive-detail ul{padding-left:22px}
+.member-detail{padding:12px;border:1px solid var(--line)}
+.member-detail h4{margin:0 0 6px}
+.member-detail p{margin:4px 0;font-size:13px}
+.team-builder{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.builder-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.builder-member{display:grid;gap:9px}
+.member-heading{align-items:center}
+.member-heading h3{margin:0 auto 0 0}
+.builder-actions{margin:14px 0}
+.saved-teams{margin-top:20px}
+.saved-team{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}
+.saved-team span{margin-right:auto}
+.item-card{display:grid;grid-template-columns:56px 1fr;gap:14px}
+.item-card>img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
+.image-unavailable{display:inline-grid;place-items:center;min-width:48px;min-height:44px;background:var(--page);border:1px dashed var(--line);font-size:10px;text-align:center;padding:4px}
+.member-art{float:right;width:70px;height:70px;object-fit:contain}
+.builder-art{width:44px;height:44px;object-fit:contain}
+.competitive-dialog{width:min(900px,calc(100% - 28px));max-height:88vh;overflow:auto;background:var(--page);color:var(--text);border:2px solid var(--black);padding:clamp(16px,3vw,30px)}
+.competitive-dialog::backdrop{background:rgba(0,0,0,.68)}
+.dialog-close{float:right}
+.profile-heading{display:flex;align-items:center;gap:18px}
+.profile-heading>img{width:110px;height:110px;object-fit:contain}
+.profile-heading h2{margin:0 0 6px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.profile-stats section{padding:10px;background:var(--box)}
+.profile-stats ol{padding-left:22px}
+.profile-stats li{margin:8px 0}
+.item-stat-image{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin-right:5px}
+#pokemon-profile-content>p span{font-size:12px}
+#competitive-status{min-height:1.5em}
+#competitive-status.error{color:var(--red-d)}
+
 .sim{display:grid;grid-template-columns:200px 1fr;gap:28px}
 .pills{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .pills .pill{background:var(--box);color:var(--text);font-size:12px;padding:8px 20px}
@@ -103,6 +154,11 @@ p{margin:0 0 10px}
   .fav{grid-template-columns:1fr 1fr}
   .fav>div:first-child{grid-column:1/-1}
   .strat{grid-template-columns:1fr}
+  .competitive-grid,.member-grid,.builder-members{grid-template-columns:1fr}
+  .profile-stats{grid-template-columns:1fr}
+  .competitive-tabs{align-items:stretch}
+  .competitive-tabs .mini{flex:1}
+  .competitive-filters>*{flex:1 1 100%}
   .sim{grid-template-columns:1fr}
   .row{grid-template-columns:56px 1fr}.acts{grid-column:1/-1;flex-direction:row}
   .news{flex-basis:80%}

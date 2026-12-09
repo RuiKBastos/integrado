@@ -11,6 +11,12 @@
     return value ? value.charAt(0).toUpperCase()+value.slice(1).replace(/-/g,' ') : '';
   }
 
+  function escapeHtml(value){
+    return String(value==null?'':value).replace(/[&<>"']/g,function(char){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+    });
+  }
+
   function renderMons(){
     dexRequest++;
     dex.innerHTML='';
@@ -21,7 +27,8 @@
       var types=Array.isArray(m)?m[1]:m.types.join(' / ');
       var description=Array.isArray(m)?m[2]:'Dados obtidos pela PokéAPI.';
       var image=Array.isArray(m)?'':m.image;
-      r.innerHTML='<div class="img">'+(image?'<img src="'+image+'" alt="'+name+'" style="width:100%;height:100%;object-fit:contain">':'IMG')+'</div><div><h3>'+name+'</h3><small>'+types+'</small><p>'+description+'</p></div><div class="acts"><a class="mini" href="#competitivo" style="text-decoration:none;text-align:center">Ficha competitiva</a><button class="mini fv" type="button" aria-pressed="false">Favoritar</button></div>';
+      var safeName=escapeHtml(name),safeImage=escapeHtml(image);
+      r.innerHTML='<div class="img">'+(image?'<img src="'+safeImage+'" alt="'+safeName+'" style="width:100%;height:100%;object-fit:contain">':'IMG')+'</div><div><h3>'+safeName+'</h3><small>'+escapeHtml(types)+'</small><p>'+escapeHtml(description)+'</p></div><div class="acts"><a class="mini competitive-profile" href="#competitivo" data-pokemon-name="'+safeName+'" style="text-decoration:none;text-align:center">Ficha competitiva</a><button class="mini fv" type="button" aria-pressed="false">Favoritar</button></div>';
       var b=r.querySelector('.fv');
       function sync(){var on=favs.indexOf(name)>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Favorito':'Favoritar'}
       b.onclick=function(){var i=favs.indexOf(name);i>-1?favs.splice(i,1):favs.push(name);try{localStorage.setItem('pb-favs',JSON.stringify(favs))}catch(e){}sync();drawFavs()};
