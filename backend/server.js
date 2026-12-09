@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const competitiveRoutes = require('./routes/competitive-routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,6 +9,7 @@ const MAX_CONCURRENT_DETAILS = 10;
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/competitive', competitiveRoutes);
 
 app.get('/', (req, res) => {
     res.json({ mensagem: 'Servidor da Pokédex funcionando!' });
@@ -41,6 +43,11 @@ function formatPokemon(dados) {
         name: dados.name,
         displayName: dados.name.charAt(0).toUpperCase() + dados.name.slice(1),
         types,
+        abilities: dados.abilities.map((item) => ({
+            name: item.ability.name,
+            isHidden: item.is_hidden
+        })),
+        stats: Object.fromEntries(dados.stats.map((item) => [item.stat.name, item.base_stat])),
         image: dados.sprites.other['official-artwork'].front_default
             || dados.sprites.front_default
             || null
@@ -121,6 +128,10 @@ app.get('/api/pokemon/:name', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Servidor da Pokédex rodando em http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor da Pokédex rodando em http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
