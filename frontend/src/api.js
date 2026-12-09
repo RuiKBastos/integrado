@@ -1,36 +1,49 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+const POKEAPI_URL = "https://pokeapi.co/api/v2";
 
 export function titleCase(value = "") {
   return value ? value.charAt(0).toUpperCase() + value.slice(1).replace(/-/g, " ") : "";
 }
 
-// Converte o formato do backend para o formato usado nos componentes
-function normalize(pokemon) {
+// Converte a resposta da PokéAPI para o formato usado nos componentes
+function normalize(dados) {
   return {
-    id: pokemon.id,
-    name: pokemon.name,
-    displayName: titleCase(pokemon.displayName || pokemon.name),
-    types: (pokemon.types || []).map(titleCase),
-    image: pokemon.image,
-    total: pokemon.total ?? 300,
+    id: dados.id,
+    name: dados.name,
+    displayName: titleCase(dados.name),
+    types: dados.types.map((item) => titleCase(item.type.name)),
+    image:
+      dados.sprites?.other?.["official-artwork"]?.front_default ||
+      dados.sprites?.front_default ||
+      null,
+    total: dados.stats.reduce((soma, item) => soma + item.base_stat, 0),
     description: "Dados obtidos pela PokéAPI.",
   };
 }
 
+async function fetchDetails(nameOrId) {
+  const response = await fetch(`${POKEAPI_URL}/pokemon/${encodeURIComponent(nameOrId)}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Falha ao consultar a PokéAPI");
+  return response.json();
+}
+
 export async function fetchPokemonPage(limit, offset) {
-  const response = await fetch(`${API_URL}/pokemon?limit=${limit}&offset=${offset}`);
-  if (!response.ok) throw new Error("Falha ao consultar o backend");
+  const response = await fetch(`${POKEAPI_URL}/pokemon?limit=${limit}&offset=${offset}`);
+  if (!response.ok) throw new Error("Falha ao consultar a PokéAPI");
   const data = await response.json();
-  if (!Array.isArray(data.results)) throw new Error("Resposta inválida do backend");
-  return { ...data, results: data.results.map(normalize) };
+  const detalhes = await Promise.all(data.results.map((item) => fetchDetails(item.name)));
+  return {
+    count: data.count,
+    next: data.next,
+    previous: data.previous,
+    results: detalhes.filter(Boolean).map(normalize),
+  };
 }
 
 // Retorna null quando o Pokémon não existe
 export async function fetchPokemonByName(name) {
-  const response = await fetch(`${API_URL}/pokemon/${encodeURIComponent(name.toLowerCase())}`);
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Falha ao consultar o backend");
-  return normalize(await response.json());
+  const dados = await fetchDetails(name.toLowerCase());
+  return dados ? normalize(dados) : null;
 }
 
 // Guarda só o que a equipe precisa para exibir e calcular a batalha
