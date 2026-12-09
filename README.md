@@ -127,7 +127,7 @@ Repositório: [github.com/RuiKBastos/integrado](https://github.com/RuiKBastos/in
 
 ## Dificuldades
 
-- Migrar o frontend de JavaScript puro para React e dividir o estado entre as telas.
+- migrar o frontend de JavaScript puro para React e dividir o estado entre as telas.
 - Criar o servidor: a PokéAPI exige uma requisição por Pokémon, então o backend limita a 10 requisições simultâneas.
 - Alinhar a paginação entre frontend e backend.
 - Decidir qual backend seria o oficial, já que havia duas versões.
@@ -136,3 +136,5 @@ Repositório: [github.com/RuiKBastos/integrado](https://github.com/RuiKBastos/in
 
 - Pedro Laube
 - Rui Kojima Bastos
+
+- 
