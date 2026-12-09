@@ -9,9 +9,7 @@ Projeto final do 2º semestre do curso de **Desenvolvimento de Sistemas**.
 
 ## Links
 
-- Site publicado: _(colar o link do deploy)_
-- Protótipo no Figma: _(colar o link do Figma)_
-- Kanban: _(colar o link do quadro)_
+- github.com/RuiKBastos/integrado
 
 ## Sobre o projeto
 
