@@ -2,7 +2,7 @@
 
 Pokédex interativa para jogadores de Pokémon, com busca, favoritos, fichas competitivas e um simulador de batalhas entre equipes.
 
-Projeto final do 2º semestre do curso de **Desenvolvimento de Sistemas**.
+projeto final do 2º semestre do curso de **Desenvolvimento de Sistemas**.
 
 - **Professor:** Johnny Braga de Oliveira
 - **Dupla:** Pedro Laube e Rui Kojima Bastos
