@@ -5,6 +5,7 @@
   var apiUrl='http://localhost:3000/api';
   var dex=$('#dex');
   var dexRequest=0;
+  var loadRequest=0;
 
   function titleCase(value){
     return value ? value.charAt(0).toUpperCase()+value.slice(1).replace(/-/g,' ') : '';
@@ -29,12 +30,12 @@
   }
 
   async function loadMons(){
-    var request=dexRequest+1;
+    var request=++loadRequest;
     try{
-      var response=await fetch(apiUrl+'/pokemon?limit=200&offset=0');
+      var response=await fetch(apiUrl+'/pokemon?limit=1000&offset=0');
       if(!response.ok)throw new Error('Falha ao consultar o backend');
       var data=await response.json();
-      if(request!==dexRequest+1)return;
+      if(request!==loadRequest)return;
       mons=data.results.map(function(pokemon){
         return {displayName:titleCase(pokemon.displayName),types:pokemon.types.map(titleCase),image:pokemon.image};
       });
