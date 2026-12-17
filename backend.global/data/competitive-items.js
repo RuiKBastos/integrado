@@ -1,0 +1,172 @@
+const items = [
+    {
+        id: 'choice-scarf',
+        name: 'Choice Scarf',
+        category: 'Choice',
+        description: 'Aumenta a Speed, mas limita o usuario ao primeiro golpe escolhido.',
+        battleEffect: 'Aumenta Speed em 50% enquanto estiver equipado.',
+        strategies: ['Revenge Killer', 'Controle de velocidade'],
+        advantages: ['Pode permitir agir antes de adversarios mais rapidos.'],
+        disadvantages: ['Trocar o golpe exige retirar e recolocar o Pokemon.'],
+        roles: ['Revenge Killer', 'Physical Sweeper', 'Special Sweeper'],
+        image: null
+    },
+    {
+        id: 'choice-band',
+        name: 'Choice Band',
+        category: 'Choice',
+        description: 'Aumenta o Attack, mas limita o usuario ao primeiro golpe escolhido.',
+        battleEffect: 'Aumenta Attack em 50% enquanto estiver equipado.',
+        strategies: ['Pressao fisica', 'Wallbreaker'],
+        advantages: ['Grande aumento imediato de dano fisico.'],
+        disadvantages: ['O bloqueio de golpe pode oferecer uma troca favoravel ao oponente.'],
+        roles: ['Physical Sweeper', 'Wallbreaker'],
+        image: null
+    },
+    {
+        id: 'choice-specs',
+        name: 'Choice Specs',
+        category: 'Choice',
+        description: 'Aumenta o Special Attack, mas limita o usuario ao primeiro golpe escolhido.',
+        battleEffect: 'Aumenta Special Attack em 50% enquanto estiver equipado.',
+        strategies: ['Pressao especial', 'Wallbreaker'],
+        advantages: ['Grande aumento imediato de dano especial.'],
+        disadvantages: ['O bloqueio de golpe pode ser explorado pelo oponente.'],
+        roles: ['Special Sweeper', 'Wallbreaker'],
+        image: null
+    },
+    {
+        id: 'life-orb',
+        name: 'Life Orb',
+        category: 'Dano',
+        description: 'Aumenta o dano causado por golpes, com custo de HP apos atacar.',
+        battleEffect: 'Aumenta o dano em 30% e remove 10% do HP maximo apos um golpe que causa dano.',
+        strategies: ['Sweeper', 'Cobertura de golpes'],
+        advantages: ['Permite trocar de golpe sem bloqueio.'],
+        disadvantages: ['O custo de HP reduz a longevidade em campo.'],
+        roles: ['Physical Sweeper', 'Special Sweeper'],
+        image: null
+    },
+    {
+        id: 'leftovers',
+        name: 'Leftovers',
+        category: 'Recuperacao',
+        description: 'Recupera uma pequena parte do HP ao final de cada turno.',
+        battleEffect: 'Recupera 1/16 do HP maximo ao final do turno.',
+        strategies: ['Balance', 'Desgaste', 'Sustentacao'],
+        advantages: ['Recuperacao passiva que se acumula ao longo da batalha.'],
+        disadvantages: ['Nao oferece aumento direto de dano ou velocidade.'],
+        roles: ['Wall', 'Support', 'Pivot'],
+        image: null
+    },
+    {
+        id: 'focus-sash',
+        name: 'Focus Sash',
+        category: 'Defesa',
+        description: 'Pode permitir que um Pokemon com HP cheio sobreviva a um golpe fatal.',
+        battleEffect: 'Com HP cheio, sobrevive a um golpe que o derrotaria, ficando com 1 HP; consumido ao ativar.',
+        strategies: ['Lead', 'Setup', 'Resposta emergencial'],
+        advantages: ['Pode garantir uma acao contra um golpe direto.'],
+        disadvantages: ['Exige HP cheio e pode ser neutralizado por dano residual.'],
+        roles: ['Lead', 'Setup Sweeper', 'Support'],
+        image: null
+    },
+    {
+        id: 'assault-vest',
+        name: 'Assault Vest',
+        category: 'Defesa',
+        description: 'Aumenta a Special Defense, mas impede o uso de golpes de status.',
+        battleEffect: 'Aumenta Special Defense em 50%; o portador so pode selecionar golpes que causam dano.',
+        strategies: ['Pivot defensivo', 'Resposta a atacantes especiais'],
+        advantages: ['Melhora a resistencia especial sem exigir preparacao.'],
+        disadvantages: ['Impede recuperacao e outros golpes de status.'],
+        roles: ['Wall', 'Pivot'],
+        image: null
+    },
+    {
+        id: 'heavy-duty-boots',
+        name: 'Heavy-Duty Boots',
+        category: 'Defesa',
+        description: 'Protege o portador dos perigos de entrada no campo.',
+        battleEffect: 'Ignora dano e efeitos de entry hazards ao entrar em campo.',
+        strategies: ['Pivot', 'Trocas frequentes', 'Controle de campo'],
+        advantages: ['Reduz o custo de entrar e sair do campo.'],
+        disadvantages: ['Ocupa o espaco de item que poderia aumentar dano ou recuperacao.'],
+        roles: ['Pivot', 'Wall', 'Support'],
+        image: null
+    },
+    {
+        id: 'rocky-helmet',
+        name: 'Rocky Helmet',
+        category: 'Defesa',
+        description: 'Causa dano a atacantes que atingem o portador com contato.',
+        battleEffect: 'Remove 1/6 do HP maximo do atacante por golpe de contato.',
+        strategies: ['Desgaste', 'Punição de contato'],
+        advantages: ['Transforma ataques de contato em custo para o adversario.'],
+        disadvantages: ['Nao ajuda contra golpes sem contato.'],
+        roles: ['Wall', 'Support'],
+        image: null
+    },
+    {
+        id: 'sitrus-berry',
+        name: 'Sitrus Berry',
+        category: 'Recuperacao',
+        description: 'Uma fruta consumivel que recupera HP quando o portador fica debilitado.',
+        battleEffect: 'Recupera 1/4 do HP maximo quando o HP fica igual ou abaixo de 50%.',
+        strategies: ['Sustentacao', 'Doubles'],
+        advantages: ['Recuperacao imediata sem ocupar um turno.'],
+        disadvantages: ['E consumida uma vez e pode ativar antes do momento ideal.'],
+        roles: ['Support', 'Setup Sweeper', 'Wall'],
+        image: null
+    },
+    {
+        id: 'eviolite',
+        name: 'Eviolite',
+        category: 'Defesa',
+        description: 'Aumenta as defesas de Pokemon que ainda podem evoluir.',
+        battleEffect: 'Aumenta Defense e Special Defense em 50% se o Pokemon puder evoluir.',
+        strategies: ['Defesa', 'Evolucao incompleta'],
+        advantages: ['Aumenta ambas as defesas sem depender de HP ou clima.'],
+        disadvantages: ['So funciona em Pokemon elegiveis e nao aumenta HP.'],
+        roles: ['Wall', 'Support'],
+        image: null
+    },
+    {
+        id: 'safety-goggles',
+        name: 'Safety Goggles',
+        category: 'Situacional',
+        description: 'Protege contra dano de clima de areia ou granizo e certos efeitos de po.',
+        battleEffect: 'Impede dano de sandstorm e snow e bloqueia efeitos de powder e spore.',
+        strategies: ['Doubles', 'Resposta a clima e powder'],
+        advantages: ['Pode neutralizar fontes comuns de interrupcao e dano residual.'],
+        disadvantages: ['Seu valor depende do confronto e ocupa o espaco de item.'],
+        roles: ['Support', 'Setup Sweeper'],
+        image: null
+    },
+    {
+        id: 'white-herb',
+        name: 'White Herb',
+        category: 'Situacional',
+        description: 'Restaura atributos reduzidos do portador e e consumida quando ativada.',
+        battleEffect: 'Restaura os atributos reduzidos para os niveis anteriores uma vez.',
+        strategies: ['Reset de reducao de atributos', 'Unburden'],
+        advantages: ['Pode remover penalidades importantes e ativar efeitos de consumo.'],
+        disadvantages: ['E consumida em uma ativacao e depende de uma reducao de atributo.'],
+        roles: ['Physical Sweeper', 'Setup Sweeper'],
+        image: null
+    },
+    {
+        id: 'froslassite',
+        name: 'Froslassite',
+        category: 'Forma',
+        description: 'Item de forma associado a Mega Evolucao de Froslass no formato documentado.',
+        battleEffect: 'Permite a Mega Evolucao de Froslass em formatos que habilitam essa mecanica.',
+        strategies: ['Mega Evolucao', 'Pressao especial'],
+        advantages: ['Acesso a forma Mega quando permitida pelo regulamento.'],
+        disadvantages: ['Invalida em formatos sem Mega Evolucao e ocupa o item equipado.'],
+        roles: ['Special Sweeper', 'Support'],
+        image: null
+    }
+];
+
+module.exports = items;
